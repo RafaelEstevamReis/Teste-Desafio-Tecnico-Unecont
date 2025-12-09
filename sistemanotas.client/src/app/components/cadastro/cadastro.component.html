@@ -1,0 +1,51 @@
+<div class="cadastro-container">
+  <h2>Cadastro de Nota Fiscal</h2>
+
+  <form [formGroup]="notaForm" (ngSubmit)="cadastraNota()">
+
+    <div class="form-group">
+      <label for="nNF">Número da Nota Fiscal</label>
+      <input id="nNF"
+             formControlName="nNF"
+             type="text"
+             class="form-control"
+             placeholder="Ex: 12345" />
+    </div>
+
+    <div class="form-group">
+      <label for="xNome">Nome do Cliente</label>
+      <input id="xNome"
+             formControlName="xNome"
+             type="text"
+             class="form-control"
+             placeholder="Ex: João Silva" />
+    </div>
+
+    <div class="form-group">
+      <label for="vNF">Valor Total da Nota (R$)</label>
+      <input id="vNF"
+             formControlName="vNF"
+             currencyMask
+             [options]="{ prefix: 'R$ ', thousands: '.', decimal: ',', allowNegative: false }"
+             class="form-control"
+             placeholder="R$ 0,00" />
+    </div>
+
+    <div class="form-group">
+      <label for="dtEmiss">Data de Emissão</label>
+      <input id="dtEmiss"
+             formControlName="dtEmiss"
+             type="date"
+             class="form-control" />
+    </div>
+
+    <button type="submit"
+            [disabled]="notaForm.invalid"
+            class="btn-submit">
+      Cadastrar Nota Fiscal
+    </button>
+  </form>
+
+</div>
+
+<p *ngIf="erro" class="error-message">{{ erro }}</p>

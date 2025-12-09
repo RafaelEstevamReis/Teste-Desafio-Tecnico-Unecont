@@ -1,0 +1,38 @@
+<h1 id="tableLabel">Listagem de Notas</h1>
+
+<p *ngIf="!notasFiscais"><em>Carregando...</em></p>
+
+<div class="busca-container">
+  <input type="text"
+         placeholder="Buscar por nome do cliente..."
+         [ngModel]="filtroCliente"
+         (ngModelChange)="filtroCliente = $event"
+         class="form-control busca-input" />
+</div>
+
+<table *ngIf="notasFiscais">
+  <thead>
+    <tr>
+      <th>Número da Nota</th>
+      <th>Cliente</th>
+      <th>Valor da Nota</th>
+      <th>Data de Emissão</th>
+      <th>Data de Cadastro</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let nota of notasFiltradas()">
+      <td>{{ nota.numeroNota }}</td>
+      <td>{{ nota.cliente }}</td>
+      <!--<td>R$ {{ nota.valorDecimal | number:'1.2-2' }}</td>-->
+      <td>{{ nota.valorFormatado }}</td>
+      <td>{{ nota.dataEmissao | date:'dd/MM/yyyy'}}</td>
+      <td>{{ nota.dataCadastro | date:'dd/MM/yyyy' }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<button class="btn-cadastro" (click)="cadastrar()">Cadastrar Nota</button>
+
+<p *ngIf="erro" class="error-message">{{ erro }}</p>
+
